@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>NOVA — Viste diferente</title>
+  <meta name="description" content="NOVA: prendas seleccionadas para expresarte sin pedir permiso.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">ENVÍOS A TODO COLOMBIA · NUEVA TEMPORADA DROP 04 <span>✳</span></div>
+  <header class="site-header">
+    <a class="logo" href="#" aria-label="NOVA inicio">NOVA<span>®</span></a>
+    <nav class="desktop-nav">
+      <a href="#shop">TIENDA</a><a href="#story">NOSOTROS</a><a href="#newsletter">COMUNIDAD</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn search-toggle" aria-label="Buscar">⌕</button>
+      <button class="bag-btn" id="openCart">BOLSA <span id="bagCount">0</span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> DROP 04 / 2026</p>
+        <h1>NO SIGAS<br>LA <em>FORMA.</em><br>CREA LA TUYA.</h1>
+        <p class="hero-desc">Piezas con actitud para quienes convierten lo cotidiano en algo extraordinario.</p>
+        <a class="pill-btn" href="#shop">EXPLORAR COLECCIÓN <span>↗</span></a>
+        <div class="hero-foot"><span>01 — 04</span><span>DISEÑADO PARA DESTACAR</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-sticker">NEW<br>ENERGY<br><b>✳</b></div>
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=85" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=85'" alt="Modelo con look urbano">
+        <div class="image-caption"><span>THE EVERYDAY<br>REBELLION</span><span>EST. MMXXVI</span></div>
+      </div>
+      <div class="hero-side">NOVA STUDIO · BARRANQUILLA · COLOMBIA</div>
+    </section>
+
+    <section class="ticker" aria-label="Lema"><div>VISTE TU IDEA <span>✳</span> ROMPE LA RUTINA <span>✳</span> VISTE TU IDEA <span>✳</span> ROMPE LA RUTINA <span>✳</span></div></section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-top">
+        <div><p class="eyebrow">SELECCIÓN NOVA / 2026</p><h2>Encuentra tu <em>vibe.</em></h2></div>
+        <p class="section-note">No es solo ropa.<br>Es cómo llegas.</p>
+      </div>
+      <div class="shop-tools">
+        <div class="filters" id="filters">
+          <button class="filter active" data-category="Todos">TODO <span>12</span></button>
+          <button class="filter" data-category="Camisetas">CAMISETAS</button>
+          <button class="filter" data-category="Pantalones">PANTALONES</button>
+          <button class="filter" data-category="Chaquetas">CHAQUETAS</button>
+          <button class="filter" data-category="Accesorios">ACCESORIOS</button>
+        </div>
+        <div class="sort-search"><input id="searchInput" type="search" placeholder="Buscar una prenda..." aria-label="Buscar productos"><select id="sortSelect" aria-label="Ordenar productos"><option value="featured">Destacados</option><option value="low">Menor precio</option><option value="high">Mayor precio</option></select></div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="load-more-wrap"><button class="outline-btn" id="loadMore">VER MÁS PRODUCTOS <span>↓</span></button></div>
+    </section>
+
+    <section class="manifesto" id="story">
+      <div class="manifesto-image"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=85" alt="Editorial de moda urbana"><span>NO UNIFORMES.<br>PERSONALIDAD.</span></div>
+      <div class="manifesto-copy"><p class="eyebrow">MÁS QUE UNA MARCA</p><h2>Tu estilo.<br>Tus <em>reglas.</em></h2><p>Creemos en vestirse para uno mismo. En mezclar, probar, equivocarse y volver a intentar. NOVA nace para quienes no necesitan permiso para ser.</p><a href="#shop" class="text-link">CONOCE EL DROP <span>↗</span></a><div class="manifesto-number">N° 004 <span>— MADE TO MOVE</span></div></div>
+    </section>
+
+    <section class="newsletter" id="newsletter"><div><p class="eyebrow">NO TE QUEDES POR FUERA</p><h2>Entra al <em>club.</em></h2><p>Acceso anticipado a drops, novedades y sorpresas.</p></div><form id="newsletterForm"><input type="email" placeholder="Tu correo electrónico" required aria-label="Correo electrónico"><button type="submit">UNIRME ↗</button></form><small id="newsletterMessage"></small></section>
+  </main>
+
+  <footer><a class="logo" href="#">NOVA<span>®</span></a><p>HECHO PARA SER TÚ. © 2026 NOVA STUDIO.</p><div><a href="#shop">TIENDA</a><a href="#story">HISTORIA</a><a href="mailto:hola@nova.example">CONTACTO</a></div></footer>
+
+  <div class="search-panel" id="searchPanel"><button class="close-search" id="closeSearch">×</button><label for="overlaySearch">¿QUÉ ESTÁS BUSCANDO?</label><input id="overlaySearch" type="search" placeholder="Escribe aquí..."></div>
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Tu bolsa">
+    <div class="drawer-head"><div><p class="eyebrow">TU SELECCIÓN</p><h3>Tu bolsa <span id="drawerCount">(0)</span></h3></div><button id="closeCart" class="close-btn" aria-label="Cerrar">×</button></div>
+    <div class="cart-items" id="cartItems"><div class="empty-cart">Tu próxima prenda favorita<br>está esperándote. ✳</div></div>
+    <div class="cart-bottom"><div class="subtotal"><span>SUBTOTAL</span><strong id="subtotal">$0</strong></div><p>Envío calculado al confirmar el pedido.</p><button class="checkout-btn" id="checkoutBtn">FINALIZAR PEDIDO ↗</button></div>
+  </aside>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
