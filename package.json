@@ -1,0 +1,9 @@
+{
+  "name": "teo-marlen-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {"dev":"vite --host 0.0.0.0","build":"vite build","preview":"vite preview"},
+  "dependencies": {"three":"^0.183.0"},
+  "devDependencies": {"vite":"^7.1.0"}
+}
