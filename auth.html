@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Accede o crea tu cuenta en ShopsZX y administra tu tienda online.">
+  <title>ShopsZX | Acceso</title>
+  <style>
+    :root{
+      --ink:#202020;--muted:#777b80;--paper:#f5f5f4;--white:#fff;
+      --orange:#ff7918;--orange2:#ff9a3d;--black:#111;--soft:#fff2e8;
+      --line:#e8e5e1;--shadow:0 22px 60px rgba(20,20,20,.12)
+    }
+    *{box-sizing:border-box}
+    body{min-height:100vh;margin:0;padding:28px 18px;display:grid;place-items:center;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 12%,rgba(255,145,65,.15),transparent 32%),radial-gradient(ellipse at 90% 90%,rgba(0,0,0,.06),transparent 34%),var(--paper)}
+    a{color:inherit;text-decoration:none}
+    .page{width:min(100%,1000px);display:grid;grid-template-columns:1fr 1fr;overflow:hidden;min-height:650px;background:var(--white);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}
+    .intro{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:42px;color:#fff;background:radial-gradient(ellipse at 86% 18%,rgba(255,255,255,.17),transparent 32%),linear-gradient(145deg,#101010 0%,#25211e 58%,#a9440a 100%)}
+    .intro:before{content:"";position:absolute;width:380px;height:380px;right:-170px;top:-130px;border:1px solid rgba(255,255,255,.2);border-radius:50%;box-shadow:0 0 0 35px rgba(255,255,255,.04),0 0 0 75px rgba(255,255,255,.025)}
+    .intro:after{content:"";position:absolute;width:190px;height:190px;left:-100px;bottom:-100px;border-radius:50%;background:rgba(255,137,49,.15)}
+    .brand,.intro-copy,.intro-foot{position:relative;z-index:1}
+    .brand{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:950;letter-spacing:-.045em}
+    .brand img{width:82px;height:64px;object-fit:contain}
+    .brand span{color:#fff}
+    .brand span em{color:var(--orange);font-style:normal}
+    .intro-copy{max-width:400px;margin:45px 0}
+    .eyebrow{color:#ffc08e;font-size:10px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+    .intro h1{margin:15px 0;font-size:clamp(34px,4vw,49px);line-height:1.06;letter-spacing:-.055em}
+    .intro h1 em{color:#ff9b50;font-style:normal}
+    .intro-copy p{max-width:355px;color:#e6e2de;font-size:14px;line-height:1.8}
+    .intro-foot{color:#c9c4bf;font-size:11px}
+    .content{display:flex;align-items:center;justify-content:center;padding:42px clamp(23px,4vw,50px)}
+    .auth{width:100%;max-width:390px}.mobile-brand{display:none}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin-bottom:27px;background:#f7f5f3;border:1px solid var(--line);border-radius:13px}
+    .tab{border:0;border-radius:9px;padding:11px 8px;background:transparent;color:#777;font:inherit;font-size:13px;font-weight:850;cursor:pointer;transition:.2s}
+    .tab.active{color:#171717;background:#fff;box-shadow:0 3px 12px rgba(20,20,20,.09)}
+    h2{margin:0 0 7px;color:var(--black);font-size:29px;letter-spacing:-.045em}
+    .sub{margin:0 0 23px;color:var(--muted);font-size:13px;line-height:1.55}
+    .field{margin-bottom:13px}label{display:block;margin-bottom:7px;color:#45413e;font-size:12px;font-weight:800}
+    input{width:100%;height:46px;padding:0 13px;border:1px solid var(--line);border-radius:11px;outline:none;background:#fcfbfa;color:var(--ink);font:inherit;font-size:13px;transition:.2s}
+    input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,121,24,.13);background:#fff}
+    .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+    .hint{margin:5px 0 0;color:#96918c;font-size:10px}
+    .row-between{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:3px 0 18px}
+    .remember{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;font-weight:600}
+    .remember input{width:14px;height:14px;accent-color:var(--orange)}
+    .text-button{padding:0;border:0;background:none;color:#d85d0b;font:inherit;font-size:11px;font-weight:850;cursor:pointer}
+    .primary{width:100%;min-height:48px;border:0;border-radius:11px;color:#fff;background:linear-gradient(110deg,#171717,#4a2b19,var(--orange));box-shadow:0 9px 20px rgba(216,93,11,.2);font:inherit;font-size:13px;font-weight:900;cursor:pointer;transition:.2s}
+    .primary:hover{transform:translateY(-2px);box-shadow:0 13px 25px rgba(216,93,11,.25)}
+    .primary:disabled{opacity:.65;cursor:wait;transform:none}
+    .secondary{width:100%;min-height:44px;margin-top:10px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--black);font:inherit;font-size:12px;font-weight:850;cursor:pointer}
+    .message{display:none;margin:14px 0 0;padding:11px 12px;border-radius:10px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+    .message.show{display:block}.message.error{color:#9b2635;background:#fff0f1;border:1px solid #ffd5da}.message.success{color:#17603e;background:#edfff5;border:1px solid #c9f1da}
+    .legal{margin:19px 0 0;color:#99938d;text-align:center;font-size:10px;line-height:1.7}.legal a{color:#d85d0b;font-weight:800}
+    .plans-view{width:100%;max-width:760px}.plans-view[hidden],[hidden]{display:none!important}
+    .plans-head{text-align:center;margin-bottom:24px}.plans-head .eyebrow{color:#d85d0b}.plans-head h2{margin-top:9px}
+    .plans-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .plan-card{display:flex;flex-direction:column;padding:19px 15px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(20,20,20,.055)}
+    .plan-card h3{margin:0 0 8px;color:var(--black);font-size:15px}.plan-price{color:#e86613;font-size:clamp(22px,3vw,29px);font-weight:950;letter-spacing:-.05em;white-space:nowrap}
+    .plan-period{color:var(--muted);font-size:11px;margin:1px 0 15px}.plan-card p{flex:1;color:#777;font-size:11px;line-height:1.55;margin:0 0 16px}
+    .plan-card .primary{min-height:42px;padding:8px;font-size:11px}.plan-note{margin:17px 0 0;color:#7b7772;text-align:center;font-size:10px;line-height:1.6}
+    .plan-user{margin:0 0 16px;color:var(--muted);text-align:center;font-size:12px}
+    .back{display:inline-block;margin-top:18px;color:#77716b;font-size:11px;font-weight:750}.back:hover{color:#d85d0b}
+    @media(max-width:760px){body{padding:14px}.page{width:min(100%,480px);min-height:0;grid-template-columns:1fr;border-radius:21px}.intro{display:none}.content{padding:30px 25px 28px}.mobile-brand{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:25px;color:var(--black);font-size:22px;font-weight:950}.mobile-brand img{width:62px;height:48px;object-fit:contain}.mobile-brand em{color:var(--orange);font-style:normal}h2{font-size:27px}}
+    @media(max-width:560px){.plans-grid{grid-template-columns:1fr}.plan-card{padding:17px}.plan-card p{margin-bottom:12px}.field-grid{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <aside class="intro">
+      <a class="brand" href="index.html"><img src="shopszx-logo.webp" alt="Logo de ShopsZX"><span>Shops<em>ZX</em></span></a>
+      <div class="intro-copy">
+        <div class="eyebrow">Tu negocio, conectado</div>
+        <h1>Tu tienda online.<br><em>Tu propio espacio.</em></h1>
+        <p>Accede a tu cuenta ShopsZX para crear, personalizar y administrar tu tienda en línea desde un solo lugar.</p>
+      </div>
+      <div class="intro-foot">© 2026 ShopsZX · Tu negocio, a tu manera</div>
+    </aside>
+
+    <section class="content" aria-label="Acceso a ShopsZX">
+      <div class="auth" id="authView">
+        <a class="mobile-brand" href="index.html"><img src="shopszx-logo.webp" alt=""><span>Shops<em>ZX</em></span></a>
+        <div class="tabs" role="tablist" aria-label="Tipo de acceso">
+          <button class="tab active" id="loginTab" type="button" role="tab" aria-selected="true">Iniciar sesión</button>
+          <button class="tab" id="registerTab" type="button" role="tab" aria-selected="false">Crear tienda</button>
+        </div>
+
+        <form id="loginForm">
+          <h2>¡Qué bueno verte!</h2>
+          <p class="sub" id="authIntro">Ingresa tus datos para continuar.</p>
+          <div class="field"><label for="loginEmail">Correo electrónico</label><input id="loginEmail" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required></div>
+          <div class="field"><label for="loginPassword">Contraseña</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Tu contraseña" required></div>
+          <div class="row-between">
+            <label class="remember"><input id="rememberMe" type="checkbox" checked> Mantener mi sesión</label>
+            <button class="text-button" id="forgotPassword" type="button">¿Olvidaste tu contraseña?</button>
+          </div>
+          <button class="primary" id="loginButton" type="submit">Iniciar sesión</button>
+        </form>
+
+        <form id="registerForm" hidden>
+          <h2>Crea tu tienda</h2>
+          <p class="sub">Registra tu negocio y comienza a personalizar tu espacio online.</p>
+          <div class="field"><label for="shopName">Nombre del negocio</label><input id="shopName" type="text" autocomplete="organization" placeholder="Ej. Urban Store" minlength="2" required></div>
+          <div class="field"><label for="shopSlug">Enlace de tu tienda</label><input id="shopSlug" type="text" autocomplete="off" placeholder="urban-store" required><p class="hint">Este nombre formará parte del enlace de tu tienda.</p></div>
+          <div class="field"><label for="shopWhatsapp">WhatsApp del negocio <span style="font-weight:500;color:#999">(opcional)</span></label><input id="shopWhatsapp" type="tel" inputmode="tel" placeholder="573001234567"></div>
+          <div class="field"><label for="registerEmail">Correo electrónico</label><input id="registerEmail" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required></div>
+          <div class="field"><label for="registerPassword">Contraseña</label><input id="registerPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Mínimo 6 caracteres" required><p class="hint">Utiliza al menos 6 caracteres.</p></div>
+          <button class="primary" id="registerButton" type="submit">Crear mi tienda</button>
+        </form>
+        <div id="feedback" class="message" role="status" aria-live="polite"></div>
+        <p class="legal">Al continuar, aceptas los <a href="index.html">términos y condiciones</a> y el aviso de privacidad de ShopsZX.</p>
+        <a class="back" href="index.html">← Volver al inicio</a>
+      </div>
+
+      <div class="plans-view" id="plansView" hidden>
+        <a class="mobile-brand" href="index.html"><img src="shopszx-logo.webp" alt=""><span>Shops<em>ZX</em></span></a>
+        <div class="plans-head">
+          <div class="eyebrow">Membresías ShopsZX</div>
+          <h2>Elige tu plan</h2>
+          <p class="sub">Selecciona la membresía para continuar.</p>
+        </div>
+        <p class="plan-user" id="planUser"></p>
+        <div class="plans-grid">
+          <article class="plan-card"><h3>Plan semanal</h3><div class="plan-price">$5.000</div><div class="plan-period">COP / semana</div><p>Acceso a ShopsZX durante una semana.</p><button class="primary choose-plan" type="button" data-plan="weekly">Elegir semanal</button></article>
+          <article class="plan-card"><h3>Plan mensual</h3><div class="plan-price">$15.000</div><div class="plan-period">COP / mes</div><p>Acceso a ShopsZX durante un mes.</p><button class="primary choose-plan" type="button" data-plan="monthly">Elegir mensual</button></article>
+          <article class="plan-card"><h3>Plan anual</h3><div class="plan-price">$120.000</div><div class="plan-period">COP / año</div><p>Acceso a ShopsZX durante un año.</p><button class="primary choose-plan" type="button" data-plan="yearly">Elegir anual</button></article>
+        </div>
+        <div id="planFeedback" class="message" role="status" aria-live="polite"></div>
+        <p class="plan-note">La selección registra tu plan en tu cuenta. No realiza cobros ni activa pagos automáticamente.</p>
+        <button class="secondary" id="signOutButton" type="button">Cerrar sesión</button>
+        <a class="back" href="index.html">← Volver al inicio</a>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="auth.js"></script>
+</body>
+</html>
